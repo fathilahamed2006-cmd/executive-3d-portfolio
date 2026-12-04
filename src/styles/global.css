@@ -160,6 +160,8 @@ a { color: var(--gold); text-underline-offset: 3px; }
 .credentials { display: grid; gap: 14px; }
 .credential { display: flex; gap: 18px; align-items: flex-start; }
 .credential--link { text-decoration: none; color: var(--text); align-items: center; transition: border-color .2s, transform .2s; }
+.credential > span:last-child { min-width: 0; }
+.credential .block-text { overflow-wrap: anywhere; }
 .credential--link:hover { border-color: var(--gold); transform: translateY(-2px); }
 .credential__icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: var(--r-sm); border: 1px solid var(--gold); color: var(--gold); }
 
@@ -199,11 +201,12 @@ a { color: var(--gold); text-underline-offset: 3px; }
   .nav { padding: 0 14px; background: rgba(8,9,11,.85); backdrop-filter: blur(10px); }
   .nav__name { display: none; }
   .nav__menu { display: inline-flex; }
-  .nav__links { display: none; position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; padding: 8px 14px 16px; background: var(--bg2); border-bottom: 1px solid var(--border); margin: 0; }
-  .nav__links.is-open { display: flex; }
+  .nav__links { display: flex; position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; max-height: 0; padding: 0 14px; overflow: hidden; background: var(--bg2); border-bottom: 0 solid var(--border); margin: 0; opacity: 0; pointer-events: none; transform: translateY(-8px); visibility: hidden; transition: max-height .28s ease, padding .28s ease, opacity .2s ease, transform .2s ease, visibility 0s linear .28s; }
+  .nav__links.is-open { max-height: 420px; padding: 8px 14px 16px; border-bottom-width: 1px; opacity: 1; pointer-events: auto; transform: translateY(0); visibility: visible; transition: max-height .28s ease, padding .28s ease, opacity .2s ease, transform .2s ease; }
   .nav__links a { padding: 12px 14px; }
   .nav__actions { margin-left: auto; }
-  .mode-toggle { gap: 6px; padding: 0 9px; }
+  .mode-toggle { min-height: 44px; gap: 6px; padding: 0 9px; }
+  .nav__menu { min-width: 44px; min-height: 44px; justify-content: center; padding: 0; }
   .panel, .panel--wide { inset: var(--nav-h) 0 0 0; width: auto; border-radius: var(--r) var(--r) 0 0; }
   .app--flat .panel { margin: 8px 12px 32px; width: auto; }
   .page { padding: 24px 18px 32px; }
@@ -213,6 +216,7 @@ a { color: var(--gold); text-underline-offset: 3px; }
   .home-hint { left: 12px; right: 12px; bottom: 16px; max-width: none; }
   .room-card { left: 12px; right: 12px; width: auto; top: auto; bottom: 128px; max-height: 46vh; }
   .rooms__nav { left: 12px; right: 12px; bottom: 12px; }
+  .rooms__nav .btn { min-height: 44px; }
   .rooms__nav a:nth-last-child(2) { margin-left: 0; }
 }
 

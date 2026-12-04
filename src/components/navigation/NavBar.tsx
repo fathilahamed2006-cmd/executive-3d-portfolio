@@ -15,6 +15,40 @@ interface Props {
 export function NavBar({ route, use3D, can3D, onToggle3D }: Props) {
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [route]);
+  useEffect(() => {
+    if (!open) return;
+
+    const app = document.querySelector<HTMLElement>('.app');
+    const previous = {
+      document: document.documentElement.style.overflow,
+      body: document.body.style.overflow,
+      app: app?.style.overflow ?? '',
+    };
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    if (app) app.style.overflow = 'hidden';
+
+    return () => {
+      document.documentElement.style.overflow = previous.document;
+      document.body.style.overflow = previous.body;
+      if (app) app.style.overflow = previous.app;
+    };
+  }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth > 760) setOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [open]);
 
   const current = route.name === 'explore' ? 'projects' : route.name;
   return (
@@ -25,9 +59,9 @@ export function NavBar({ route, use3D, can3D, onToggle3D }: Props) {
       </a>
 
       <nav id="site-nav" className={`nav__links ${open ? 'is-open' : ''}`} aria-label="Primary">
-        <a href={hrefs.home} aria-current={route.name === 'home' ? 'page' : undefined}>Office</a>
+        <a href={hrefs.home} aria-current={route.name === 'home' ? 'page' : undefined} onClick={() => setOpen(false)}>Office</a>
         {ORDER.map((id) => (
-          <a key={id} href={hrefs.page(id)} aria-current={current === id ? 'page' : undefined}>
+          <a key={id} href={hrefs.page(id)} aria-current={current === id ? 'page' : undefined} onClick={() => setOpen(false)}>
             {PAGE_TITLES[id]}
           </a>
         ))}
