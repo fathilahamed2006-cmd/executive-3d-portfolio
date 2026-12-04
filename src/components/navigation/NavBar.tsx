@@ -40,7 +40,7 @@ export function NavBar({ route, use3D, can3D, onToggle3D }: Props) {
       if (event.key === 'Escape') setOpen(false);
     };
     const onResize = () => {
-      if (window.innerWidth > 760) setOpen(false);
+      if (window.innerWidth > 880) setOpen(false);
     };
     document.addEventListener('keydown', onKeyDown);
     window.addEventListener('resize', onResize);

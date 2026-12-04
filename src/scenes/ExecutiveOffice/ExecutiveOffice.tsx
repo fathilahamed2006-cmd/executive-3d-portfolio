@@ -62,10 +62,25 @@ export default function ExecutiveOffice({ view, ready, low, onSelect, onFail }: 
     if (!el) return;
     const move = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
-      if (tip.current) tip.current.style.transform = `translate3d(${e.clientX - r.left + 16}px, ${e.clientY - r.top + 18}px, 0)`;
+      if (!tip.current) return;
+      const maxX = Math.max(8, r.width - tip.current.offsetWidth - 8);
+      const maxY = Math.max(8, r.height - tip.current.offsetHeight - 8);
+      const x = Math.min(maxX, Math.max(8, e.clientX - r.left + 16));
+      const y = Math.min(maxY, Math.max(8, e.clientY - r.top + 18));
+      tip.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    };
+    const resetTip = () => {
+      setLabel(null);
+      if (tip.current) tip.current.style.transform = 'translate3d(0, 0, 0)';
     };
     el.addEventListener('pointermove', move);
-    return () => el.removeEventListener('pointermove', move);
+    el.addEventListener('pointerleave', resetTip);
+    window.addEventListener('resize', resetTip);
+    return () => {
+      el.removeEventListener('pointermove', move);
+      el.removeEventListener('pointerleave', resetTip);
+      window.removeEventListener('resize', resetTip);
+    };
   }, []);
 
   const api = useMemo(() => ({ onHover: setLabel, onSelect }), [onSelect]);

@@ -9,8 +9,8 @@ export const profile: Profile = {
   phoneHref: 'tel:+919944728388',
   github: 'https://github.com/fathilahamed2006-cmd',
   linkedin: 'https://linkedin.com/in/fathilahamed',
-  instagram: 'https://instagram.com/fath.calligraphy',
-  instagramHandle: '@fath.calligraphy',
+  instagram: 'https://www.instagram.com/fathil_ad_06/',
+  instagramHandle: '@fathil_ad_06',
   portfolio: 'https://fathilahamed2006-cmd.github.io/fathil-ahamed-portfolio/',
   quote: 'I turn ideas into digital experiences, combining creative design with technology to build solutions that make an impact.',
   services: [

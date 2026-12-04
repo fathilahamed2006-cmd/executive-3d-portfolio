@@ -24,7 +24,8 @@ interface Props {
 function fit(v: CameraView, aspect: number) {
   const [px, py, pz] = v.pos;
   const [lx, ly, lz] = v.look;
-  const k = aspect < 1.6 ? Math.min(3, 1.6 / Math.max(aspect, 0.4)) : 1;
+  const maxPullback = aspect < 0.75 ? 2.2 : 3;
+  const k = aspect < 1.6 ? Math.min(maxPullback, 1.6 / Math.max(aspect, 0.4)) : 1;
   let x = lx + (px - lx) * k, y = ly + (py - ly) * k, z = lz + (pz - lz) * k;
   let tx = lx;
   if (aspect > 1.3 && v.offsetRatio) {
