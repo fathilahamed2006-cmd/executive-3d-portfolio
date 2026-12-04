@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env*
+!.env.example
+*.log
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+.DS_Store
+Thumbs.db
