@@ -12,6 +12,14 @@ export const profile: Profile = {
   instagram: 'https://instagram.com/fath.calligraphy',
   instagramHandle: '@fath.calligraphy',
   portfolio: 'https://fathilahamed2006-cmd.github.io/fathil-ahamed-portfolio/',
+  quote: 'I turn ideas into digital experiences, combining creative design with technology to build solutions that make an impact.',
+  services: [
+    'Full Stack Development',
+    'Software Development',
+    'Web Development',
+    'Frontend Development',
+    'UI/UX Design',
+  ],
   summary: [
     'I am a B.Tech Information Technology student focused on Full Stack Development and UI/UX Design. Experienced in building web applications and interactive user interfaces, with a software development internship and hands-on projects in React, TypeScript and 3D web development.',
     'Passionate about building innovative, responsive and user-friendly digital solutions.',

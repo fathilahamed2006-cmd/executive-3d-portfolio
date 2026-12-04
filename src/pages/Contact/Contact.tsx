@@ -1,5 +1,5 @@
 import { useId, useState, type ChangeEvent, type FormEvent } from 'react';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { SocialLinks } from '../../components/common/SocialLinks';
 import { useReveal } from '../../hooks/useReveal';
@@ -11,6 +11,12 @@ type Status = 'idle' | 'sending' | 'sent' | 'failed' | 'unconfigured';
 
 const ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT?.trim();
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const WHATSAPP_HREF = `https://wa.me/919944728838?text=${encodeURIComponent(
+  'Hello Fathil, I visited your portfolio and would like to discuss a project with you.',
+)}`;
+const ENQUIRY_EMAIL_HREF = `mailto:${profile.email}?subject=${encodeURIComponent('Project Enquiry – Portfolio')}&body=${encodeURIComponent(
+  'Hello Fathil,\n\nI visited your portfolio and would like to discuss a project with you. Please let me know a convenient time to connect.\n\nProject details:\n[Briefly describe your project, goals, and timeline]\n\nBest regards,\n[Your name]',
+)}`;
 
 function validate(v: Values): Errors {
   const e: Errors = {};
@@ -86,11 +92,26 @@ export default function Contact() {
       <PageHeader title="Contact" intro="Send a message or reach me directly." />
 
       <section className="block" data-reveal>
+        <h2>Services</h2>
+        <ul className="tags" aria-label="Professional services">
+          {profile.services.map((service) => <li key={service}>{service}</li>)}
+        </ul>
+      </section>
+
+      <section className="block" data-reveal>
         <ul className="contact-list">
           <li><Mail size={18} aria-hidden="true" /><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
           <li><Phone size={18} aria-hidden="true" /><a href={profile.phoneHref}>{profile.phone}</a></li>
           <li><MapPin size={18} aria-hidden="true" />{profile.location}</li>
         </ul>
+        <div className="social" role="group" aria-label="Project enquiry">
+          <a className="btn btn--primary btn--sm" href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={16} aria-hidden="true" /> WhatsApp Enquiry
+          </a>
+          <a className="btn btn--ghost btn--sm" href={ENQUIRY_EMAIL_HREF}>
+            <Mail size={16} aria-hidden="true" /> Email Me
+          </a>
+        </div>
         <SocialLinks />
       </section>
 

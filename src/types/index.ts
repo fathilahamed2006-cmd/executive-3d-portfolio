@@ -79,6 +79,8 @@ export interface Profile {
   instagram: string;
   instagramHandle: string;
   portfolio: string;
+  quote: string;
+  services: string[];
   summary: string[];
   objective: string;
   languages: string[];

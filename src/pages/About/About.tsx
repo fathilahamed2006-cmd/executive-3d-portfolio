@@ -28,6 +28,14 @@ export default function About() {
       <section className="block" data-reveal>
         <h2>Professional summary</h2>
         {profile.summary.map((p) => <p key={p}>{p}</p>)}
+        <p className="note">“{profile.quote}”</p>
+      </section>
+
+      <section className="block" data-reveal>
+        <h2>Professional services</h2>
+        <ul className="tags" aria-label="Professional services">
+          {profile.services.map((service) => <li key={service}>{service}</li>)}
+        </ul>
       </section>
 
       <section className="block" data-reveal>
