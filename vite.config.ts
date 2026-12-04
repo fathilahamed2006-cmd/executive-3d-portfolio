@@ -1,9 +1,8 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// base './' keeps the build portable (GitHub Pages, any sub-path). Routing uses the URL hash.
 export default defineConfig({
-  base: './',
+  base: '/executive-3d-portfolio/',
   plugins: [react()],
   build: {
     chunkSizeWarningLimit: 900,
