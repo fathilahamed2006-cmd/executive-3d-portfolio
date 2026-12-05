@@ -2,9 +2,14 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig({
-  base: '/',
+export default defineConfig(({ mode }) => ({
+  base:
+    mode === 'github'
+      ? '/executive-3d-portfolio/'
+      : '/',
+
   plugins: [react()],
+
   build: {
     chunkSizeWarningLimit: 900,
     rollupOptions: {
@@ -17,4 +22,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));
